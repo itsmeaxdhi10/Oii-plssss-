@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Background Typing</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+font-family:Arial,sans-serif;
+background:
+radial-gradient(circle at top,#3a2500,#120909 45%,#000 100%);
+position:relative;
+}
+
+/* GOLD LIGHTS */
+body::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at 20% 20%,rgba(255,215,120,.25),transparent 30%),
+radial-gradient(circle at 80% 30%,rgba(255,190,80,.18),transparent 25%),
+radial-gradient(circle at 50% 80%,rgba(255,230,170,.15),transparent 35%);
+animation:glowMove 8s linear infinite alternate;
+z-index:0;
+}
+
+@keyframes glowMove{
+0%{transform:scale(1) translateY(0);}
+100%{transform:scale(1.15) translateY(-20px);}
+}
+
+/* SCROLL TEXT AREA */
+.bgText{
+position:absolute;
+inset:0;
+padding:20px;
+font-size:26px;
+font-weight:bold;
+line-height:1.8;
+white-space:pre-wrap;
+color:rgba(255,255,255,.08);
+text-shadow:0 0 8px rgba(255,215,100,.25);
+z-index:1;
+overflow:hidden;
+}
+
+/* TOP GLASS EFFECT */
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(to bottom,rgba(255,255,255,.03),rgba(255,255,255,0));
+backdrop-filter:blur(1px);
+z-index:2;
+}
+
+/* FLOATING DIAMONDS */
+.diamond{
+position:absolute;
+font-size:18px;
+color:rgba(255,255,255,.6);
+animation:floatUp linear infinite;
+z-index:3;
+}
+
+@keyframes floatUp{
+from{
+transform:translateY(110vh) rotate(0deg);
+opacity:0;
+}
+20%{opacity:1;}
+to{
+transform:translateY(-10vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="bgText" id="typing"></div>
+<div class="overlay"></div>
+
+<script>
+
+/* FLOATING DIAMONDS */
+for(let i=0;i<35;i++){
+let d=document.createElement("div");
+d.className="diamond";
+d.innerHTML="💎";
+d.style.left=Math.random()*100+"vw";
+d.style.animationDuration=(6+Math.random()*8)+"s";
+d.style.animationDelay="-"+Math.random()*8+"s";
+document.body.appendChild(d);
+}
+
+/* 500 + 500 TEXT */
+let fullText="";
+
+for(let i=0;i<500;i++){
+fullText += "Please 😌🎀 ";
+}
+
+for(let i=0;i<500;i++){
+fullText += "please 🫣💎 ";
+}
+
+/* TYPING EFFECT */
+let index=0;
+
+function typeText(){
+if(index < fullText.length){
+document.getElementById("typing").innerHTML += fullText.charAt(index);
+index++;
+
+if(document.getElementById("typing").scrollHeight > window.innerHeight){
+document.getElementById("typing").scrollTop =
+document.getElementById("typing").scrollHeight;
+}
+
+setTimeout(typeText,20);
+}
+}
+
+typeText();
+
+</script>
+
+</body>
+</html>
